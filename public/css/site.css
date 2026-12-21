@@ -56,9 +56,7 @@ nav {
     }
 }
 
-main {
-    flex: 1;
-}
+main { flex: 1; }
 
 /* Footer */
 
@@ -74,13 +72,8 @@ footer {
         max-width: 100%;
     }
 
-    .fireplace-toggle[aria-pressed="false"] {
-        opacity: 0.6;
-    }
-
-    .fireplace-toggle[aria-pressed="true"] {
-        opacity: 1;
-    }
+    .fireplace-toggle[aria-pressed="false"] { opacity: 0.6; }
+    .fireplace-toggle[aria-pressed="true"] { opacity: 1; }
 
     #fireplace-status {
         display: block;
@@ -92,9 +85,7 @@ footer {
     img { width: 233px; }
 }
 
-footer img {
-    margin: 0 auto;
-}
+footer img { margin: 0 auto; }
 
 /* Post index */
 
