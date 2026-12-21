@@ -1,0 +1,23 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-fo-markdown-editor .EasyMDEContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.fi-fo-markdown-editor .editor-toolbar {
+    order: 1;
+    border-bottom: 0;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.fi-fo-markdown-editor span[data-img-src]::after {
+    width: min(var(--width), 280px);
+    height: 160px;
+    padding-top: 0;
+    background-size: contain;
+    background-position: left center;
+}
