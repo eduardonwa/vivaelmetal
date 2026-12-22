@@ -54,6 +54,11 @@ nav {
     a:hover {
         color: yellow;
     }
+
+    .language-switch a[aria-current="true"] {
+        font-weight: bold;
+        color: yellow;
+    }
 }
 
 main { flex: 1; }
