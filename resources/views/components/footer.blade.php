@@ -1,11 +1,13 @@
+@props(['locale' => 'es'])
+
 <footer>
     <button
         type="button"
         id="fireplace-toggle"
         class="fireplace-toggle"
-        aria-label="Fireplace sound"
+        aria-label="{{ $locale === 'en' ? 'Fireplace sound' : 'Sonido de chimenea' }}"
         aria-pressed="false"
-        title="Turn fireplace sound on"
+        title="{{ $locale === 'en' ? 'Turn fireplace sound on' : 'Encender sonido de chimenea' }}"
     >
         <img src="{{ asset('imgs/fire-footer.gif') }}" alt="" width="468">
         <span id="fireplace-status">🔥 OFF</span>
