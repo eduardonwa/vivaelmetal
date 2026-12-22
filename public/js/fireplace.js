@@ -1,25 +1,39 @@
 const audio = document.getElementById('fireplace-audio');
 const toggle = document.getElementById('fireplace-toggle');
-const status = document.getElementById('fireplace-status');
+const fireplaceStatus = document.getElementById('fireplace-status');
 
 audio.volume = 0.35;
+
+function updateFireplaceState() {
+    const english = document.documentElement.lang === 'en';
+    const playing = !audio.paused;
+
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', english ? 'Fireplace sound' : 'Sonido de chimenea');
+
+    toggle.title = english
+        ? (playing ? 'Turn fireplace sound off' : 'Turn fireplace sound on')
+        : (playing ? 'Apagar sonido de chimenea' : 'Encender sonido de chimenea');
+
+    fireplaceStatus.textContent = playing ? '🔥 ON' : '🔥 OFF';
+}
 
 toggle.addEventListener('click', async () => {
     if (audio.paused) {
         try {
             await audio.play();
-
-            toggle.setAttribute('aria-pressed', 'true');
-            toggle.title = 'Turn fireplace sound off';
-            status.textContent = '🔥 ON';
         } catch {
-            toggle.setAttribute('aria-pressed', 'false');
+            // Playback may be blocked by the browser.
         }
     } else {
         audio.pause();
-
-        toggle.setAttribute('aria-pressed', 'false');
-        toggle.title = 'Turn fireplace sound on';
-        status.textContent = '🔥 OFF';
     }
+
+    updateFireplaceState();
 });
+
+document.addEventListener('site:navigated', updateFireplaceState);
+audio.addEventListener('play', updateFireplaceState);
+audio.addEventListener('pause', updateFireplaceState);
+
+updateFireplaceState();

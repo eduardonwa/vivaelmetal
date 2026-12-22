@@ -8,8 +8,8 @@
                     {{ $post->published_at->format('d.m.Y') }}
                 </time>
 
-                <a href="{{ route('posts.show', $post->slug) }}" data-navigate>
-                    {{ $post->title }}
+                <a href="{{ $locale === 'en' ? route('en.posts.show', $post->slug_en) : route('posts.show', $post->slug) }}" data-navigate>
+                    {{ $locale === 'en' ? $post->title_en : $post->title }}
                 </a>
             </li>
         @endforeach

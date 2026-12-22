@@ -15,7 +15,7 @@ document.addEventListener('click', (event) => {
 
     iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
     iframe.className = 'youtube-embed';
-    iframe.title = 'YouTube video';
+    iframe.title = document.documentElement.lang === 'en' ? 'YouTube video' : 'Video de YouTube';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
