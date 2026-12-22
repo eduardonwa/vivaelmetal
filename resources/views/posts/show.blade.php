@@ -17,7 +17,3 @@
         </div>
     </article>
 @endsection
-
-@push('scripts')
-    <script src="{{ asset('js/youtube.js') }}" defer></script>
-@endpush

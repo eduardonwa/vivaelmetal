@@ -35,6 +35,7 @@
     <x-footer />
     
     <script src="{{ asset('js/navigation.js') }}" defer></script>
+    <script src="{{ asset('js/youtube.js') }}" defer></script>
     
     @stack('scripts')
 </body>
