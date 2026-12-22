@@ -9,12 +9,15 @@ async function navigate(url, push = true) {
         const html = await response.text();
         const page = new DOMParser().parseFromString(html, 'text/html');
         const main = page.querySelector('main');
+        const header = page.querySelector('header.banner-container');
 
-        if (!main) {
-            throw new Error('Main not found');
+        if (!main || !header) {
+            throw new Error('Page content not found');
         }
 
+        document.querySelector('header.banner-container').replaceWith(header);
         document.querySelector('main').replaceWith(main);
+        document.documentElement.lang = page.documentElement.lang;
         document.title = page.title;
 
         if (push) {
@@ -22,6 +25,7 @@ async function navigate(url, push = true) {
         }
 
         window.scrollTo(0, 0);
+        document.dispatchEvent(new Event('site:navigated'));
     } catch {
         window.location.href = url;
     }
