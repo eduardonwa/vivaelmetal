@@ -55,9 +55,12 @@ nav {
         color: yellow;
     }
 
-    .language-switch a[aria-current="true"] {
-        font-weight: bold;
-        color: yellow;
+    .language-switch select {
+        font: inherit;
+        color-scheme: dark;
+        color: inherit;
+        background-color: #0e0d0d;
+        cursor: pointer;
     }
 }
 
