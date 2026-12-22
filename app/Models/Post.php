@@ -10,6 +10,9 @@ class Post extends Model
         'title',
         'slug',
         'content',
+        'title_en',
+        'slug_en',
+        'content_en',
         'published_at',
     ];
 
