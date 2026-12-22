@@ -54,6 +54,14 @@ nav {
     a:hover {
         color: yellow;
     }
+
+    .language-switch select {
+        font: inherit;
+        color-scheme: dark;
+        color: inherit;
+        background-color: #0e0d0d;
+        cursor: pointer;
+    }
 }
 
 main { flex: 1; }

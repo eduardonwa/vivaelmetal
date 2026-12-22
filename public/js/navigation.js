@@ -9,12 +9,15 @@ async function navigate(url, push = true) {
         const html = await response.text();
         const page = new DOMParser().parseFromString(html, 'text/html');
         const main = page.querySelector('main');
+        const header = page.querySelector('header.banner-container');
 
-        if (!main) {
-            throw new Error('Main not found');
+        if (!main || !header) {
+            throw new Error('Page content not found');
         }
 
+        document.querySelector('header.banner-container').replaceWith(header);
         document.querySelector('main').replaceWith(main);
+        document.documentElement.lang = page.documentElement.lang;
         document.title = page.title;
 
         if (push) {
@@ -22,6 +25,7 @@ async function navigate(url, push = true) {
         }
 
         window.scrollTo(0, 0);
+        document.dispatchEvent(new Event('site:navigated'));
     } catch {
         window.location.href = url;
     }
@@ -43,3 +47,39 @@ document.addEventListener('click', (event) => {
 window.addEventListener('popstate', () => {
     navigate(location.href, false);
 });
+
+const languageStorageKey = 'vivaelmetal.locale';
+
+document.addEventListener('change', (event) => {
+    const select = event.target;
+
+    if (select.id !== 'site-language') return;
+
+    const locale = select.value;
+    const url = select.selectedOptions[0]?.dataset.url;
+
+    if (!url || !['es', 'en'].includes(locale)) return;
+
+    try {
+        window.localStorage.setItem(languageStorageKey, locale);
+    } catch {
+        // The selector still works if storage is unavailable.
+    }
+
+    navigate(url);
+});
+
+// Use the saved preference only on the default home URL.
+// A direct link to an article always keeps its own language.
+if (window.location.pathname === '/') {
+    try {
+        const locale = window.localStorage.getItem(languageStorageKey);
+        const englishHome = document.querySelector('#site-language option[value="en"]')?.dataset.url;
+
+        if (locale === 'en' && englishHome) {
+            window.location.replace(englishHome);
+        }
+    } catch {
+        // Keep the Spanish home page when storage is unavailable.
+    }
+}

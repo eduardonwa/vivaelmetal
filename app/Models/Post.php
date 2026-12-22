@@ -19,4 +19,11 @@ class Post extends Model
     protected $casts = [
         'published_at' => 'datetime',
     ];
+
+    public function hasEnglishTranslation(): bool
+    {
+        return filled($this->title_en)
+            && filled($this->slug_en)
+            && filled($this->content_en);
+    }
 }
