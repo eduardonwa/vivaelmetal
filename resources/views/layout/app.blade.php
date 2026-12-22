@@ -25,9 +25,14 @@
                 <li><a href="{{ route($locale === 'en' ? 'en.home' : 'home') }}" data-navigate>{{ $locale === 'en' ? 'Home' : 'Inicio' }}</a></li>
                 <li><a href="#">{{ $locale === 'en' ? 'Contact' : 'Contacto' }}</a></li>
                 <li class="language-switch">
-                    <a href="{{ $spanishUrl }}" lang="es" hreflang="es" aria-label="Español" @if ($locale === 'es') aria-current="true" @endif data-navigate>ES</a>
-                    <span aria-hidden="true">|</span>
-                    <a href="{{ $englishUrl }}" lang="en" hreflang="en" aria-label="English" @if ($locale === 'en') aria-current="true" @endif @if (isset($hasEnglishTranslation) && ! $hasEnglishTranslation) title="English articles" @endif data-navigate>EN</a>
+                    <select id="site-language" aria-label="{{ $locale === 'en' ? 'Language' : 'Idioma' }}">
+                        <option value="es" data-url="{{ $spanishUrl }}" lang="es" @selected($locale === 'es')>Español</option>
+                        <option value="en" data-url="{{ $englishUrl }}" lang="en" @selected($locale === 'en')>English</option>
+                    </select>
+                    <noscript>
+                        <a href="{{ $spanishUrl }}" lang="es">ES</a> |
+                        <a href="{{ $englishUrl }}" lang="en">EN</a>
+                    </noscript>
                 </li>
             </ul>
         </nav>
