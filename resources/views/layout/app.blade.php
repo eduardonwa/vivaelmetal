@@ -12,6 +12,17 @@
 </head>
 <body>
     <header class="banner-container">
+        <div class="language-switch">
+            <select id="site-language" aria-label="{{ $locale === 'en' ? 'Language' : 'Idioma' }}">
+                <option value="es" data-url="{{ $spanishUrl }}" lang="es" @selected($locale === 'es')>Español</option>
+                <option value="en" data-url="{{ $englishUrl }}" lang="en" @selected($locale === 'en')>English</option>
+            </select>
+            <noscript>
+                <a href="{{ $spanishUrl }}" lang="es">ES</a> |
+                <a href="{{ $englishUrl }}" lang="en">EN</a>
+            </noscript>
+        </div>
+        
         <a href="{{ route($locale === 'en' ? 'en.home' : 'home') }}" data-navigate>
             <img
                 src="{{ asset('imgs/vivaelmetal-banner.png') }}"
@@ -23,17 +34,6 @@
         <nav>
             <ul>
                 <li><a href="{{ route($locale === 'en' ? 'en.home' : 'home') }}" data-navigate>{{ $locale === 'en' ? 'Home' : 'Inicio' }}</a></li>
-                <li><a href="#">{{ $locale === 'en' ? 'Contact' : 'Contacto' }}</a></li>
-                <li class="language-switch">
-                    <select id="site-language" aria-label="{{ $locale === 'en' ? 'Language' : 'Idioma' }}">
-                        <option value="es" data-url="{{ $spanishUrl }}" lang="es" @selected($locale === 'es')>Español</option>
-                        <option value="en" data-url="{{ $englishUrl }}" lang="en" @selected($locale === 'en')>English</option>
-                    </select>
-                    <noscript>
-                        <a href="{{ $spanishUrl }}" lang="es">ES</a> |
-                        <a href="{{ $englishUrl }}" lang="en">EN</a>
-                    </noscript>
-                </li>
             </ul>
         </nav>
     </header>

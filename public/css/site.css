@@ -26,6 +26,33 @@ img {
     height: auto;
 }
 
+/* Language Switch */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+
+    padding-inline: 16px;
+
+    select {
+        cursor: pointer;
+        background-color: transparent;
+        color: #dbdbdb;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: bold;
+    }
+
+    a[aria-current="true"] {
+        text-decoration: underline;
+    }
+}
+
 /* Header */
 
 .banner-container {
