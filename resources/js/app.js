@@ -50,8 +50,7 @@ function initializeGuestbookEmojis() {
                 textarea.setRangeText(emoji, start, end, 'end');
                 textarea.dispatchEvent(new Event('input', { bubbles: true }));
                 status.textContent = '';
-                disclosure.open = false;
-                textarea.focus();
+                // Keep the picker open and focused for consecutive selections.
             });
 
             container.replaceChildren(picker);
