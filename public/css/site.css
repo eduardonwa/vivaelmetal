@@ -290,3 +290,20 @@ article {
     display: flex;
     gap: 16px;
 }
+
+.guestbook-emojis {
+    summary {
+        cursor: pointer;
+        width: fit-content;
+    }
+
+    emoji-picker {
+        width: min(100%, 350px);
+        max-width: 100%;
+        margin-top: 8px;
+    }
+
+    [data-emoji-status]:not(:empty) {
+        margin-top: 8px;
+    }
+}

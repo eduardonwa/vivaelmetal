@@ -34,6 +34,12 @@
             <label for="guestbook-message">{{ $locale === 'en' ? 'Message' : 'Mensaje' }}</label>
             <textarea id="guestbook-message" name="message" rows="5" maxlength="1000" required>{{ is_string(old('message')) ? old('message') : '' }}</textarea>
 
+            <details class="guestbook-emojis" data-guestbook-emojis hidden>
+                <summary>☺ Emojis</summary>
+                <div data-emoji-picker></div>
+                <div role="status" aria-live="polite" data-emoji-status></div>
+            </details>
+
             <div hidden>
                 <label for="guestbook-company">Company</label>
                 <input id="guestbook-company" name="company" type="text" value="" tabindex="-1" autocomplete="off">

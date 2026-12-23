@@ -22,6 +22,11 @@
     <script src="{{ asset('js/navigation.js') }}" defer></script>
     <script src="{{ asset('js/youtube.js') }}" defer></script>
 
+    {{-- Keep the public site usable without a Vite build; only optional enhancements need it. --}}
+    @if (is_file(public_path('hot')) || is_file(public_path('build/manifest.json')))
+        @vite('resources/js/app.js')
+    @endif
+
     @stack('scripts')
 </body>
 </html>
