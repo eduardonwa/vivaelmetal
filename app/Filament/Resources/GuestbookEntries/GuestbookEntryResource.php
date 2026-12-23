@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\GuestbookEntries;
 
 use App\Filament\Resources\GuestbookEntries\Pages\ListGuestbookEntries;
-use App\Filament\Resources\GuestbookEntries\Pages\ViewGuestbookEntry;
 use App\Filament\Resources\GuestbookEntries\Schemas\GuestbookEntryInfolist;
 use App\Filament\Resources\GuestbookEntries\Tables\GuestbookEntriesTable;
 use App\Models\GuestbookEntry;
@@ -31,7 +30,6 @@ class GuestbookEntryResource extends Resource
     {
         return [
             'index' => ListGuestbookEntries::route('/'),
-            'view' => ViewGuestbookEntry::route('/{record}'),
         ];
     }
 }
