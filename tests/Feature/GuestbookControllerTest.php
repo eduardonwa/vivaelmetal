@@ -158,17 +158,45 @@ class GuestbookControllerTest extends TestCase
         $this->assertDatabaseCount('guestbook_entries', 0);
     }
 
-    public function test_submission_limit_is_shared_between_languages(): void
+    #[TestWith(['guestbook.store', 'en.guestbook.store'])]
+    #[TestWith(['en.guestbook.store', 'guestbook.store'])]
+    public function test_submission_limit_is_shared_between_languages(string $firstRoute, string $secondRoute): void
+    {
+        $payload = ['name' => 'Visitor', 'message' => 'Hello!'];
+
+        $this->post(route($firstRoute), $payload)->assertRedirect();
+
+        $response = $this->post(route($secondRoute), $payload);
+
+        $response->assertTooManyRequests();
+        $this->assertDatabaseCount('guestbook_entries', 1);
+    }
+
+    public function test_another_submission_is_allowed_after_one_minute(): void
     {
         $payload = ['name' => 'Visitor', 'message' => 'Hello!'];
 
         $this->post(route('guestbook.store'), $payload)->assertRedirect();
-        $this->post(route('en.guestbook.store'), $payload)->assertRedirect();
-        $this->post(route('guestbook.store'), $payload)->assertRedirect();
+        $this->travel(61)->seconds();
 
-        $response = $this->post(route('en.guestbook.store'), $payload);
+        $response = $this->post(route('guestbook.store'), $payload);
 
-        $response->assertTooManyRequests();
-        $this->assertDatabaseCount('guestbook_entries', 3);
+        $response->assertRedirect();
+        $this->assertDatabaseCount('guestbook_entries', 2);
+    }
+
+    public function test_submission_limit_is_independent_for_each_ip_address(): void
+    {
+        $payload = ['name' => 'Visitor', 'message' => 'Hello!'];
+
+        $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.1'])
+            ->post(route('guestbook.store'), $payload)
+            ->assertRedirect();
+
+        $response = $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.2'])
+            ->post(route('guestbook.store'), $payload);
+
+        $response->assertRedirect();
+        $this->assertDatabaseCount('guestbook_entries', 2);
     }
 }
