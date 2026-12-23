@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\GuestbookEntries\Tables;
 
+use App\Filament\Resources\GuestbookEntries\GuestbookEntryResource;
 use App\Models\GuestbookEntry;
-use Filament\Actions\Action;
-use Filament\Actions\DeleteAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -17,9 +17,9 @@ class GuestbookEntriesTable
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('message')
-                    ->wrap(),
+                    ->limit(80),
                 TextColumn::make('website')
-                    ->wrap(),
+                    ->limit(40),
                 TextColumn::make('status')
                     ->state(fn (GuestbookEntry $record): string => match (true) {
                         $record->is_private => 'Private',
@@ -31,23 +31,9 @@ class GuestbookEntriesTable
                     ->sortable(),
             ])
             ->defaultSort('id', 'desc')
+            ->recordUrl(fn (GuestbookEntry $record): string => GuestbookEntryResource::getUrl('view', ['record' => $record]))
             ->recordActions([
-                Action::make('approve')
-                    ->authorize('update')
-                    ->visible(fn (GuestbookEntry $record): bool => ! $record->is_private && ! $record->is_approved)
-                    ->requiresConfirmation()
-                    ->action(function (GuestbookEntry $record): void {
-                        $record->is_approved = true;
-                        $record->save();
-                    }),
-                Action::make('unpublish')
-                    ->authorize('update')
-                    ->visible(fn (GuestbookEntry $record): bool => ! $record->is_private && $record->is_approved)
-                    ->action(function (GuestbookEntry $record): void {
-                        $record->is_approved = false;
-                        $record->save();
-                    }),
-                DeleteAction::make(),
+                ViewAction::make(),
             ]);
     }
 }
