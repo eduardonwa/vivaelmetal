@@ -17,7 +17,7 @@ class GuestbookController extends Controller
             ->where('is_approved', true)
             ->where('is_private', false)
             ->latest('id')
-            ->simplePaginate(12);
+            ->simplePaginate(20);
 
         return response()->view('guestbook.index', [
             'entries' => $entries,

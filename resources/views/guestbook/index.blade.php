@@ -72,7 +72,7 @@
             <textarea id="guestbook-message" name="message" rows="5" maxlength="1000" required>{{ is_string(old('message')) ? old('message') : '' }}</textarea>
 
             <details class="guestbook-emojis" data-guestbook-emojis hidden>
-                <summary>☺ Emojis</summary>
+                <summary>Emojis</summary>
                 <div class="guestbook-emoji-list" data-emoji-picker></div>
                 <div role="status" aria-live="polite" data-emoji-status></div>
             </details>

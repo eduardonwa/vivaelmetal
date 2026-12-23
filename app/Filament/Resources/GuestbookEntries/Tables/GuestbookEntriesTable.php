@@ -12,6 +12,8 @@ use Filament\Support\Enums\Width;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Gate;
+use Filament\Actions\BulkAction;
+use Illuminate\Database\Eloquent\Collection;
 
 class GuestbookEntriesTable
 {
@@ -23,16 +25,15 @@ class GuestbookEntriesTable
                     ->searchable(),
                 TextColumn::make('message')
                     ->limit(80),
-                TextColumn::make('website')
-                    ->limit(40),
                 TextColumn::make('status')
                     ->state(fn (GuestbookEntry $record): string => match (true) {
                         $record->is_private => 'Private',
                         $record->is_approved => 'Approved',
                         default => 'Pending',
-                    }),
+                    })
+                    ->sortable(['is_private', 'is_approved']),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->dateTime('d/m/Y')
                     ->sortable(),
             ])
             ->defaultSort('id', 'desc')
@@ -44,7 +45,30 @@ class GuestbookEntriesTable
                     ->modalWidth(Width::TwoExtraLarge)
                     ->authorize('view')
                     ->extraModalFooterActions(fn (?GuestbookEntry $record): array => $record === null ? [] : self::moderationActions($record)),
-            ]);
+            ])
+            ->toolbarActions([
+                BulkAction::make('approve')
+                    ->label('Approve selected')
+                    ->color('success')
+                    ->requiresConfirmation()
+                    ->authorizeIndividualRecords('update')
+                    ->action(function (Collection $records): void {
+                        foreach ($records as $record) {
+                            if ($record->is_private || $record->is_approved) {
+                                continue;
+                            }
+
+                            $record->is_approved = true;
+                            $record->save();
+                        }
+                    })
+                    ->deselectRecordsAfterCompletion()
+                    ->successNotificationTitle('Messages approved')
+            ])
+            ->checkIfRecordIsSelectableUsing(
+                fn (GuestbookEntry $record): bool =>
+                    ! $record->is_private && ! $record->is_approved
+            );
     }
 
     /**
