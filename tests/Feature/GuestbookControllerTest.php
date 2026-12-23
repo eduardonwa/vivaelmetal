@@ -67,6 +67,22 @@ class GuestbookControllerTest extends TestCase
             ->assertDontSee('Accidentally approved private signature');
     }
 
+    #[TestWith(['guestbook.index', 1, 'Recent signature', 'Oldest signature'])]
+    #[TestWith(['guestbook.index', 2, 'Oldest signature', 'Recent signature'])]
+    #[TestWith(['en.guestbook.index', 1, 'Recent signature', 'Oldest signature'])]
+    #[TestWith(['en.guestbook.index', 2, 'Oldest signature', 'Recent signature'])]
+    public function test_public_entries_are_paginated_twelve_at_a_time(string $routeName, int $page, string $visible, string $hidden): void
+    {
+        GuestbookEntry::factory()->approved()->create(['message' => 'Oldest signature']);
+        GuestbookEntry::factory()->approved()->count(12)->create(['message' => 'Recent signature']);
+
+        $response = $this->get(route($routeName, ['page' => $page]));
+
+        $response->assertOk()
+            ->assertSee($visible)
+            ->assertDontSee($hidden);
+    }
+
     public function test_approved_content_is_escaped_and_http_links_are_clickable(): void
     {
         GuestbookEntry::factory()->approved()->create([

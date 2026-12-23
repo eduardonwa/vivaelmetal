@@ -226,12 +226,14 @@ article {
 /* Guestbook */
 
 .guestbook {
-    max-width: 75ch;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 24px;
     overflow-wrap: anywhere;
 
     form {
+        max-width: 75ch;
+        margin-inline: auto;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -270,10 +272,36 @@ article {
     }
 }
 
+.guestbook-entries {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.guestbook-empty {
+    grid-column: 1 / -1;
+}
+
 .guestbook-entry {
-    border-bottom: 1px solid #555;
-    padding-bottom: 16px;
-    margin-bottom: 16px;
+    min-width: 0;
+    border: 1px solid #555;
+    padding: 16px;
+
+    p:first-child {
+        margin-block-start: 0;
+    }
+
+    p:last-child {
+        margin-block-end: 0;
+    }
 
     time {
         color: #dbdbdb;
@@ -297,10 +325,26 @@ article {
         width: fit-content;
     }
 
-    emoji-picker {
-        width: min(100%, 350px);
-        max-width: 100%;
+    .guestbook-emoji-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
         margin-top: 8px;
+
+        button {
+            min-width: 36px;
+            min-height: 36px;
+            padding: 4px;
+            border: 1px solid #555;
+            background: #171717;
+            color: inherit;
+            font-size: 20px;
+
+            &:hover,
+            &:focus-visible {
+                border-color: yellow;
+            }
+        }
     }
 
     [data-emoji-status]:not(:empty) {
