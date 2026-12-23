@@ -46,10 +46,20 @@ img {
         text-decoration: none;
         color: inherit;
         font-weight: bold;
-    }
+        padding: 4px;
 
-    a[aria-current="true"] {
-        text-decoration: underline;
+        &[aria-current="true"] {
+            text-decoration: underline;
+        }
+
+        &:hover {
+            color: yellowgreen
+        }
+
+        &.active {
+            text-decoration: none;
+            color: yellow;
+        }
     }
 }
 
