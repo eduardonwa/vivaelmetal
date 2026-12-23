@@ -22,6 +22,7 @@
     <nav>
         <ul>
             <li><a href="{{ route($locale === 'en' ? 'en.home' : 'home') }}" data-navigate>{{ $locale === 'en' ? 'Home' : 'Inicio' }}</a></li>
+            <li><a href="{{ route($locale === 'en' ? 'en.guestbook.index' : 'guestbook.index') }}" data-navigate>{{ $locale === 'en' ? 'Guestbook' : 'Libro de visitas' }}</a></li>
         </ul>
     </nav>
 </header>

@@ -222,3 +222,71 @@ article {
     color: white;
     font-size: 24px;
 }
+
+/* Guestbook */
+
+.guestbook {
+    max-width: 75ch;
+    margin: 0 auto;
+    padding: 24px;
+    overflow-wrap: anywhere;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+        font: inherit;
+        padding: 6px;
+        background: #171717;
+        color: inherit;
+        border: 1px solid #888;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button {
+        align-self: flex-start;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    hr {
+        margin: 24px 0;
+    }
+
+    a {
+        color: yellow;
+    }
+
+    a:hover {
+        color: yellowgreen;
+    }
+}
+
+.guestbook-entry {
+    border-bottom: 1px solid #555;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+
+    time {
+        color: #dbdbdb;
+        font-size: 14px;
+        margin-left: 8px;
+    }
+}
+
+.guestbook-message {
+    white-space: pre-wrap;
+}
+
+.guestbook-pagination {
+    display: flex;
+    gap: 16px;
+}
