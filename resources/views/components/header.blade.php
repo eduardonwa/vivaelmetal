@@ -14,8 +14,8 @@
     </div>
 
     <a href="{{ route($locale === 'en' ? 'en.home' : 'home') }}" data-navigate>
-        <img src="{{ asset('imgs/vivaelmetal-banner.png') }}"
-            width="468" alt="Viva el metal"
+        <img src="{{ asset('imgs/vem-banner.png') }}"
+            width="268" alt="Viva el metal"
         >
     </a>
 
