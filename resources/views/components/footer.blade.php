@@ -9,9 +9,17 @@
         aria-pressed="false"
         title="{{ $locale === 'en' ? 'Turn fireplace sound on' : 'Encender sonido de chimenea' }}"
     >
-        <img src="{{ asset('imgs/fire-footer.gif') }}" alt="" width="468">
-        <span id="fireplace-status">🔥 OFF</span>
+        <span id="fireplace-status">{{ $locale === 'en' ? 'Sound: OFF' : 'Sonido: OFF' }}</span>
     </button>
+
+    <button
+        type="button"
+        id="ascii-fire-toggle"
+        class="fireplace-toggle"
+        aria-label="{{ $locale === 'en' ? 'ASCII fire' : 'Fuego ASCII' }}"
+        aria-pressed="true"
+        hidden
+    >ASCII: ON</button>
 
     <audio
         id="fireplace-audio"

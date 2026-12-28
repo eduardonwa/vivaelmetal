@@ -15,7 +15,7 @@ function updateFireplaceState() {
         ? (playing ? 'Turn fireplace sound off' : 'Turn fireplace sound on')
         : (playing ? 'Apagar sonido de chimenea' : 'Encender sonido de chimenea');
 
-    fireplaceStatus.textContent = playing ? '🔥 ON' : '🔥 OFF';
+    fireplaceStatus.textContent = `${english ? 'Sound' : 'Sonido'}: ${playing ? 'ON' : 'OFF'}`;
 }
 
 toggle.addEventListener('click', async () => {
